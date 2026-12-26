@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>শহীদ সার্জেন্ট জহুরুল হক হল — 3D | Zahurul Haq Hall in 3D</title>
+<meta name="description" content="ঢাকা বিশ্ববিদ্যালয়ের শহীদ সার্জেন্ট জহুরুল হক হলের ইন্টার‌্যাক্টিভ 3D মডেল — পুকুর, মাঠ, মূল ভবন আর প্রবেশদ্বার ঘুরে দেখুন।">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300642e'/><circle cx='46' cy='50' r='26' fill='%23f42a41'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header class="hud hud-top">
+  <div class="title-card">
+    <h1>শহীদ সার্জেন্ট জহুরুল হক হল</h1>
+    <p>ঢাকা বিশ্ববিদ্যালয় · ইন্টার‌্যাক্টিভ 3D</p>
+  </div>
+  <div class="hud-actions">
+    <button id="infoBtn" type="button">ℹ️ ইতিহাস</button>
+    <button id="labelBtn" type="button" class="on">🏷️ লেবেল</button>
+  </div>
+</header>
+
+<div class="hud hud-bottom">
+  <div class="controls">
+    <div class="seg" role="group" aria-label="মোড">
+      <button id="orbitBtn" type="button" class="on">🔄 ঘুরিয়ে দেখুন</button>
+      <button id="walkBtn" type="button">🚶 হাঁটুন</button>
+    </div>
+    <div class="seg" role="group" aria-label="সময়">
+      <button data-time="day" type="button" class="on">☀️ দিন</button>
+      <button data-time="sunset" type="button">🌇 সন্ধ্যা</button>
+      <button data-time="night" type="button">🌙 রাত</button>
+    </div>
+    <button id="resetBtn" type="button" class="round" title="আবার শুরু থেকে">⟲</button>
+  </div>
+  <p class="hint" id="hint">টেনে ঘোরান · দুই আঙুলে zoom করুন · স্ক্রলেও zoom হয়</p>
+</div>
+
+<div id="joystick" hidden><div id="stick"></div></div>
+
+<aside class="info-panel" id="infoPanel" hidden>
+  <button class="info-close" id="infoClose" aria-label="বন্ধ করুন">✕</button>
+  <h2>হলের ইতিহাস</h2>
+  <p>ঢাকা বিশ্ববিদ্যালয়ের পঞ্চম হল হিসেবে ১৯৫৭ সালে <strong>‘ইকবাল হল’</strong> নামে প্রতিষ্ঠিত হয়। ১৯৬৯-এর গণঅভ্যুত্থানে শিক্ষার্থীরা আগরতলা ষড়যন্ত্র মামলার ১৭ নম্বর আসামি শহীদ সার্জেন্ট জহুরুল হকের নামে হলের নাম বদলে দেন। ১৯৭২ সালে বিশ্ববিদ্যালয় আনুষ্ঠানিকভাবে নামটি স্বীকৃতি দেয়, আর ২০১৩ সালে হয় <strong>‘শহীদ সার্জেন্ট জহুরুল হক হল’</strong>।</p>
+  <p>১৯৭১-এর মার্চে অসহযোগ আন্দোলনের সময় এই হল ছিল মুক্তিসংগ্রামের নির্দেশনার কেন্দ্র; এখানেই গঠিত হয় ঐতিহাসিক ‘জয় বাংলা বাহিনী’, আর মানচিত্র-খচিত বাংলাদেশের পতাকা তৈরি হয়েছিল এই হলেই — ২ মার্চ ১৯৭১-এ কলাভবনের সামনে প্রথম উত্তোলিত হয়।</p>
+  <p>বিশাল পুকুর, বড় খেলার মাঠ আর সবুজে ঘেরা পরিবেশের জন্য হলটিকে শহরের ভেতরে এক টুকরো গ্রাম বলা হয়।</p>
+  <h3>এই মডেল সম্পর্কে</h3>
+  <p>এটি একটি স্বাধীন, শৈল্পিক 3D মডেল — ঢাকা বিশ্ববিদ্যালয়ের অফিসিয়াল পণ্য নয়। ভবনের আকার, গাছপালা ও অবস্থান আনুমানিক; মূল ভবন, সম্প্রসারিত ভবন, পুকুর, মাঠ ও প্রবেশদ্বারের ধারণা বাস্তব হল থেকে নেওয়া।</p>
+  <p class="credit">তথ্যসূত্র: <a href="https://www.du.ac.bd/history/HZH" target="_blank" rel="noopener">ঢাকা বিশ্ববিদ্যালয় — হলের ইতিহাস</a></p>
+</aside>
+
+<div class="loading" id="loading"><div class="spinner"></div><p>হল তৈরি হচ্ছে…</p></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
